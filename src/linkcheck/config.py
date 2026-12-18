@@ -260,11 +260,11 @@ BLACKLIST_RULES: tuple[
         key="unreachable_from_checker_host",
         label="Blocked from the checker's network",
         kind="host",
-        values=frozenset({"docsouth.unc.edu"}),
+        values=frozenset({"docsouth.unc.edu", "www.history.navy.mil"}),
         reason=(
-            "Confirmed by hand to fail with \"No route to host\" - a network-level "
-            "block between the checker's host and UNC's network, not a real outage, "
-            "so a check here is never meaningful."
+            "Confirmed by hand to be blocked only from the checker's network (\"No "
+            "route to host\" from UNC; an empty load-balancer 404 from navy.mil for "
+            "pages that load fine elsewhere), so a check here is never meaningful."
         ),
     ),
     LinkUrlBlacklistRule(
